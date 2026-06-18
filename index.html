@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link id="coloricon" rel="icon" type="image/svg+xml" href="">
+        <title>color everything!!</title>
+    </head>
+    <body id="mainstuff" style="background-color:white;font-family:'Arial';">
+        <h1>Hello! welcome to my totally awesome website about colors!!</h1>
+        <form id="colorpickerform">
+        <h5>choose the color to set the page to!</h5>
+        <input type="color" id="pickcolor"><br>
+        <h5>choose the color to set the text to!</h5>
+        <input type="color" id="textcolor"><br>
+        <h5>choose the icon color!!</h5>
+        <input type="color" id="iconcolor"><br>
+        <h5>choose the button color!</h5>
+        <input type="color" id="buttoncolor"><br>
+        <h5>choose your font!</h5>
+        <select id="fontpick">
+            <option>Arial</option>
+            <option>Verdana</option>
+            <option>Times New Roman</option>
+            <option>Courier New</option>
+            <option>Georgia</option>
+            <option>Comic Sans MS</option>
+            <option>Trebuchet MS</option>
+            <option>Impact</option>
+            <option>Palatino</option>
+            <option>Garamond</option>
+            <option>Bookman</option>
+            <option>Lucida Console</option>
+            <option>Tahoma</option>
+            <option>Lucida Sans Unicode</option>
+            <option>MS Serif</option>
+            <option>MS Sans Serif</option>
+            <option>Helvetica</option>
+            <option>Courier</option>
+            <option>Fantasy</option>
+            <option>Monospace</option>
+            <option>Serif</option>
+            <option>Sans-Serif</option>
+            <option>Brush Script MT</option>
+            <option>Game Of Squids</option>
+            <option>Got heroin?</option>
+            <option>Papyrus</option>
+            <option>Party LET</option>
+            <option>Zapfino</option>
+            <option><span style="color:red">Bodoni Ornaments</span></option>
+        </select><br>
+        <button type="submit" onclick="setcolorsandstuff()" style="background-color:#E5E5E5" id="babygirl">change it!</button>
+        </form>
+        <script>
+            let hrefstuff = ""
+            let firsthalf = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100%' height='100%' fill='%23"
+            let endhalf ="'/></svg>"
+            document.getElementById("colorpickerform").addEventListener("submit", function(stop){stop.preventDefault()})
+            let color
+            document.getElementById("pickcolor").value = "#FFFFFF"
+            
+
+            setInterval (() => {
+                color = document.getElementById("pickcolor").value 
+                textcolor = document.getElementById("textcolor").value
+                iconicolor = document.getElementById("iconcolor").value
+                buttcolor = document.getElementById("buttoncolor").value
+                fontfart = document.getElementById("fontpick").value
+                finalcolor =iconicolor.slice(1)
+                hrefstuff = firsthalf+finalcolor+endhalf
+                
+            },100)
+        
+        function setcolorsandstuff() {
+            document.getElementById("mainstuff").style.backgroundColor = color
+            document.getElementById("mainstuff").style.color = textcolor
+            document.getElementById("coloricon").href = hrefstuff
+            document.getElementById("babygirl").style.backgroundColor = buttcolor
+            document.getElementById("mainstuff").style.fontFamily = fontfart
+
+        }
+          
+            
+        </script>
+    </body>
+</html>
